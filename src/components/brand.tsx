@@ -1,0 +1,120 @@
+import { Link } from '@tanstack/react-router'
+import { Bike, Car, ChevronLeft, Truck } from 'lucide-react'
+import { animate, useInView, useReducedMotion } from 'motion/react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { displayPlate, formatMoney, statusLabel } from '@shared/format'
+import type { JobStatus, VehicleType } from '@shared/types'
+import { cx } from './ui'
+
+/** Brand mark: a drop of water in a deep-blue tile. */
+export function Logo({ className }: { className?: string }) {
+  return (
+    <span className={cx('grid size-10 shrink-0 place-items-center rounded-xl bg-deep', className)} aria-hidden>
+      <svg viewBox="0 0 24 24" className="size-[55%]" fill="none" stroke="#14B8C4" strokeWidth="2.2" strokeLinejoin="round">
+        <path d="M12 3c3.5 4.2 6 7.4 6 10.5a6 6 0 0 1-12 0C6 10.4 8.5 7.2 12 3z" />
+        <path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2" strokeLinecap="round" />
+      </svg>
+    </span>
+  )
+}
+
+export const VehicleIcon = ({ type, className }: { type: VehicleType; className?: string }) => {
+  const Icon = type === 'moto' ? Bike : type === 'suv' ? Truck : Car
+  return <Icon className={className} aria-hidden />
+}
+
+const statusStyles: Record<JobStatus, string> = {
+  waiting: 'bg-chip text-muted',
+  washing: 'bg-aqua-soft text-aqua-ink',
+  ready: 'bg-soft text-deep',
+  delivered: 'bg-chip text-muted',
+  cancelled: 'bg-danger/10 text-danger',
+}
+
+export function StatusChip({ status, unpaid, className }: { status: JobStatus; unpaid?: boolean; className?: string }) {
+  if (unpaid && (status === 'delivered' || status === 'ready'))
+    return (
+      <span className={cx('inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold', status === 'ready' ? 'bg-soft text-deep' : 'bg-amber-soft text-amber', className)}>
+        {status === 'ready' ? 'Listo · por cobrar' : 'Por cobrar'}
+      </span>
+    )
+  return (
+    <span className={cx('inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold', statusStyles[status], className)}>
+      {status === 'washing' && <span className="size-1.5 rounded-full bg-aqua motion-safe:animate-pulse" aria-hidden />}
+      {statusLabel[status]}
+    </span>
+  )
+}
+
+export function Plate({ plate, className }: { plate: string; className?: string }) {
+  return <span className={cx('font-display font-bold tracking-[0.06em] whitespace-nowrap', className)}>{displayPlate(plate)}</span>
+}
+
+export function Avatar({ name, color, className }: { name: string; color?: string; className?: string }) {
+  return (
+    <span className={cx('grid size-10 shrink-0 place-items-center rounded-full text-sm font-bold text-white', className)} style={{ background: color ?? '#0A4D7A' }} aria-hidden>
+      {name.trim().charAt(0).toUpperCase()}
+    </span>
+  )
+}
+
+/** Money that counts up when it appears (or changes). Instant with "reduce motion". */
+export function AnimatedMoney({ value, className }: { value: number; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const inView = useInView(ref, { once: true })
+  const reduce = useReducedMotion()
+  const [shown, setShown] = useState(reduce ? value : 0)
+  const last = useRef(0)
+  useEffect(() => {
+    if (!inView) return
+    if (reduce) {
+      setShown(value)
+      return
+    }
+    const controls = animate(last.current, value, { duration: 0.9, ease: [0.16, 1, 0.3, 1], onUpdate: v => setShown(Math.round(v)) })
+    last.current = value
+    return () => controls.stop()
+  }, [value, inView, reduce])
+  return (
+    <span ref={ref} className={className}>
+      <span aria-hidden>{formatMoney(shown)}</span>
+      <span className="sr-only">{formatMoney(value)}</span>
+    </span>
+  )
+}
+
+/** Deep-blue hero card with drifting bubbles. */
+export function HeroCard({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <section className={cx('relative isolate overflow-hidden rounded-[1.6rem] bg-deep p-5 text-white shadow-[0_18px_40px_-18px_rgba(10,77,122,0.55)]', className)}>
+      <svg aria-hidden className="pointer-events-none absolute -top-10 -right-10 -z-10 size-48 opacity-25" viewBox="0 0 140 140" fill="none" stroke="#14B8C4" strokeWidth="1.6">
+        <circle className="bubble" cx="70" cy="70" r="44" />
+        <circle className="bubble [animation-delay:-3s]" cx="114" cy="118" r="14" />
+        <circle className="bubble [animation-delay:-6s]" cx="22" cy="112" r="7" />
+        <circle className="bubble [animation-delay:-1.5s]" cx="30" cy="30" r="4" />
+      </svg>
+      {children}
+    </section>
+  )
+}
+
+export function PageHeader({ title, subtitle, action, back }: { title: string; subtitle?: ReactNode; action?: ReactNode; back?: ReactNode }) {
+  return (
+    <header className="mb-5 flex items-end justify-between gap-3">
+      <div className="min-w-0">
+        {back}
+        {subtitle && <p className="text-[13px] font-medium text-muted">{subtitle}</p>}
+        <h1 className="font-display text-[28px] leading-tight font-bold tracking-tight md:text-[34px]">{title}</h1>
+      </div>
+      {action}
+    </header>
+  )
+}
+
+export function BackLink({ to = '/mas', label = 'Más' }: { to?: string; label?: string }) {
+  return (
+    <Link to={to} className="mb-2 inline-flex h-8 items-center gap-1 text-sm font-semibold text-deep md:hidden">
+      <ChevronLeft className="size-4" /> {label}
+    </Link>
+  )
+}

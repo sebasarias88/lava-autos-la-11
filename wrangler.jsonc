@@ -1,0 +1,34 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Lava Autos La 11: owner + washers app. Data in D1, photos in Workers KV.
+	"name": "lava-autos-la-11",
+	"main": "worker/index.ts",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat"],
+	"observability": { "enabled": true },
+	"assets": {
+		// Single-page app: unknown paths load index.html.
+		"not_found_handling": "single-page-application",
+		// Only /api/* and /media/* reach the Worker; everything else is a free static asset.
+		"run_worker_first": ["/api/*", "/media/*"]
+	},
+	// D1 database in the car wash's Cloudflare account.
+	// Replace the id with the one from `pnpm wrangler d1 create lava-autos-la-11`.
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "lava-autos-la-11",
+			"database_id": "00000000-0000-0000-0000-000000000000",
+			"migrations_dir": "migrations"
+		}
+	],
+	// Vehicle photos (arrival / departure). Workers KV: free and no card needed.
+	// Replace the id with the one from `pnpm wrangler kv namespace create MEDIA_KV`.
+	"kv_namespaces": [{ "binding": "MEDIA_KV", "id": "00000000000000000000000000000000" }],
+	// Optional, only if the account adds a payment method and enables R2:
+	// "r2_buckets": [{ "binding": "MEDIA_R2", "bucket_name": "lava-autos-la-11-media" }],
+	// Crons (Colombia = UTC-5): 7 a. m. low stock + who gets paid today, 7 p. m. day summary, 3 a. m. photo cleanup.
+	"triggers": { "crons": ["0 12 * * *", "0 0 * * *", "0 8 * * *"] },
+	// Web Push public key (written by `pnpm setup:push`; the private key is a secret).
+	"vars": { "VAPID_PUBLIC_KEY": "" }
+}
