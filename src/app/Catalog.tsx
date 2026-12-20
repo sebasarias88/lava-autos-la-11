@@ -5,6 +5,7 @@ import { formatMoney, serviceVehicleLabel } from '@shared/format'
 import type { Service, ServiceVehicleType } from '@shared/types'
 import { BackLink, PageHeader } from '@/components/brand'
 import { Page, Stagger, StaggerItem } from '@/components/motion'
+import { useConfirm } from '@/components/confirm'
 import { useToast } from '@/components/toast'
 import { Button, cx, ErrorBox, Field, MoneyInput, Segmented, Sheet, SkeletonList, TextInput, Toggle } from '@/components/ui'
 import { api, errorMessage } from '@/lib/api'
@@ -69,6 +70,7 @@ function ServiceSheet({ service, onClose }: { service: Service | null; onClose: 
   const [price, setPrice] = useState<number | null>(service?.price ?? null)
   const [type, setType] = useState<ServiceVehicleType>(service?.vehicleType ?? 'car')
   const [active, setActive] = useState(service?.active ?? true)
+  const ask = useConfirm()
   const done = async (msg: string) => {
     await Promise.all([qc.invalidateQueries({ queryKey: keys.services }), qc.invalidateQueries({ queryKey: keys.bootstrap })])
     toast(msg)
@@ -111,8 +113,8 @@ function ServiceSheet({ service, onClose }: { service: Service | null; onClose: 
             variant="danger"
             icon={<Trash2 className="size-4" />}
             loading={del.isPending}
-            onClick={() => {
-              if (confirm(`¿Eliminar "${service.name}"? Los servicios ya registrados no cambian.`)) del.mutate()
+            onClick={async () => {
+              if (await ask({ title: 'Eliminar servicio', message: `¿Eliminar "${service.name}"? Los servicios ya registrados no cambian.`, confirmLabel: 'Eliminar', danger: true })) del.mutate()
             }}
           >
             Eliminar servicio

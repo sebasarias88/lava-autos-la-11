@@ -7,6 +7,7 @@ import type { Advance, PayMethod, Payout, WorkerBalance } from '@shared/types'
 import { AnimatedMoney, Avatar, DotList, PageHeader } from '@/components/brand'
 import { listItem, Page, Stagger, StaggerItem } from '@/components/motion'
 import { useCelebrate } from '@/components/celebrate'
+import { useConfirm } from '@/components/confirm'
 import { useToast } from '@/components/toast'
 import { Button, cx, EmptyState, ErrorBox, Field, MoneyInput, Picker, Segmented, Sheet, Skeleton, SkeletonList, TextInput } from '@/components/ui'
 import { api, errorMessage } from '@/lib/api'
@@ -22,6 +23,7 @@ export function PayoutsPage() {
   const advances = useQuery({ queryKey: keys.advances, queryFn: () => api<Advance[]>('app/advances') })
   const [pay, setPay] = useState<string | null>(null)
   const [advanceOpen, setAdvanceOpen] = useState(false)
+  const ask = useConfirm()
   const qc = useQueryClient()
   const toast = useToast()
   const refresh = () => Promise.all(['balances', 'payouts', 'advances', 'dashboard', 'me'].map(k => qc.invalidateQueries({ queryKey: [k] })))
@@ -130,8 +132,8 @@ export function PayoutsPage() {
                         aria-label="Deshacer este pago"
                         title="Deshacer este pago"
                         disabled={undo.isPending}
-                        onClick={() => {
-                          if (confirm(`¿Deshacer el pago de ${formatMoney(p.amount)} a ${p.userName}? Sus servicios vuelven a quedar pendientes.`)) undo.mutate(p.id)
+                        onClick={async () => {
+                          if (await ask({ title: 'Deshacer pago', message: `¿Deshacer el pago de ${formatMoney(p.amount)} a ${p.userName}? Sus servicios vuelven a quedar pendientes.`, confirmLabel: 'Deshacer', danger: true })) undo.mutate(p.id)
                         }}
                         className="grid size-10 place-items-center rounded-full text-muted hover:bg-chip disabled:opacity-50"
                       >

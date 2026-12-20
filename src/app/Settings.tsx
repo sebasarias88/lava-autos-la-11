@@ -6,6 +6,7 @@ import { formatBytes, formatMoney, formatShortDate, formatTime } from '@shared/f
 import type { Activity, NotificationSettings, Settings, StorageSummary } from '@shared/types'
 import { BackLink, PageHeader } from '@/components/brand'
 import { ease, Page } from '@/components/motion'
+import { useConfirm } from '@/components/confirm'
 import { useToast } from '@/components/toast'
 import { Button, Card, cx, ErrorBox, Field, Picker, SkeletonList, TextArea, TextInput, Toggle } from '@/components/ui'
 import { api, errorMessage } from '@/lib/api'
@@ -218,6 +219,7 @@ export function StoragePage() {
   const toast = useToast()
   const storage = useQuery({ queryKey: keys.storage, queryFn: () => api<StorageSummary>('app/storage') })
   const [days, setDays] = useState('30')
+  const ask = useConfirm()
   const clean = useMutation({
     mutationFn: (b: { target: 'photos' | 'activity' | 'messages'; olderThanDays: number; includeKept?: boolean }) => api<{ removed: number }>('app/storage/cleanup', { body: b }),
     onSuccess: async r => {
@@ -267,7 +269,7 @@ export function StoragePage() {
                 variant="danger"
                 loading={clean.isPending && clean.variables?.target === 'photos'}
                 disabled={clean.isPending}
-                onClick={() => confirm('¿Borrar esas fotos? Las protegidas se conservan.') && clean.mutate({ target: 'photos', olderThanDays: Number(days) })}
+                onClick={async () => (await ask({ title: 'Borrar fotos', message: 'Se borran las fotos de vehículos de ese periodo. Las protegidas (reclamos) se conservan. No se puede deshacer.', confirmLabel: 'Borrar fotos', danger: true })) && clean.mutate({ target: 'photos', olderThanDays: Number(days) })}
               >
                 Borrar fotos
               </Button>

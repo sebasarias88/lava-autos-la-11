@@ -6,6 +6,7 @@ import { dayToIso, formatDayMonth, formatMoney } from '@shared/format'
 import { addDays, todayLocal } from '@shared/time'
 import type { Report, ReportRow } from '@shared/types'
 import { AnimatedMoney, BackLink, HeroCard, PageHeader } from '@/components/brand'
+import { DateField } from '@/components/date'
 import { ease, Page } from '@/components/motion'
 import { cx, ErrorBox, Skeleton } from '@/components/ui'
 import { api, errorMessage } from '@/lib/api'
@@ -60,14 +61,14 @@ export function Reports() {
       </div>
       {preset === 'custom' && (
         <div className="mb-4 grid grid-cols-2 gap-2">
-          <label className="text-sm font-semibold text-muted">
-            Desde
-            <input type="date" value={custom.from} max={custom.to} onChange={e => e.target.value && setCustom(c => ({ ...c, from: e.target.value }))} className="mt-1 h-12 w-full rounded-2xl bg-surface px-3 text-ink ring-1 ring-line" />
-          </label>
-          <label className="text-sm font-semibold text-muted">
-            Hasta
-            <input type="date" value={custom.to} min={custom.from} max={todayLocal()} onChange={e => e.target.value && setCustom(c => ({ ...c, to: e.target.value }))} className="mt-1 h-12 w-full rounded-2xl bg-surface px-3 text-ink ring-1 ring-line" />
-          </label>
+          <div>
+            <p className="mb-1 text-sm font-semibold text-muted">Desde</p>
+            <DateField label="Desde" value={custom.from} max={custom.to} onChange={v => setCustom(c => ({ ...c, from: v }))} />
+          </div>
+          <div>
+            <p className="mb-1 text-sm font-semibold text-muted">Hasta</p>
+            <DateField label="Hasta" value={custom.to} min={custom.from} max={todayLocal()} onChange={v => setCustom(c => ({ ...c, to: v }))} />
+          </div>
         </div>
       )}
       {report.isError && <ErrorBox message={errorMessage(report.error)} onRetry={() => report.refetch()} />}

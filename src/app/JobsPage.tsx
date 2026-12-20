@@ -3,10 +3,11 @@ import { Link, useParams } from '@tanstack/react-router'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { AnimatePresence } from 'motion/react'
 import { useState } from 'react'
-import { capitalize, dayToIso, formatLongDate, formatMoney } from '@shared/format'
+import { capitalize, dayToIso, formatLongDate, formatMoney, formatShortDate } from '@shared/format'
 import { addDays, todayLocal } from '@shared/time'
 import type { Job } from '@shared/types'
 import { PageHeader } from '@/components/brand'
+import { DateField } from '@/components/date'
 import { Page } from '@/components/motion'
 import { cx, EmptyState, ErrorBox, IconButton, Skeleton, SkeletonList } from '@/components/ui'
 import { api, errorMessage } from '@/lib/api'
@@ -36,19 +37,12 @@ export function JobsPage() {
         <IconButton label="Día anterior" onClick={() => setDay(d => addDays(d, -1))} className="bg-surface ring-1 ring-line">
           <ChevronLeft className="size-5" />
         </IconButton>
-        <input
-          type="date"
-          aria-label="Elegir día"
-          value={day}
-          max={today}
-          onChange={e => e.target.value && setDay(e.target.value)}
-          className="h-10 min-w-0 flex-1 rounded-2xl bg-surface px-3 text-center font-semibold ring-1 ring-line outline-none focus:ring-2 focus:ring-deep"
-        />
+        <DateField label="Elegir día" value={day} max={today} onChange={setDay} className="h-10 flex-1" display={day === today ? `Hoy · ${formatShortDate(dayToIso(day))}` : undefined} />
         <IconButton label="Día siguiente" disabled={day >= today} onClick={() => setDay(d => addDays(d, 1))} className="bg-surface ring-1 ring-line">
           <ChevronRight className="size-5" />
         </IconButton>
         {day !== today && (
-          <button type="button" onClick={() => setDay(today)} className="h-10 rounded-2xl bg-soft px-3 text-sm font-bold text-deep">
+          <button type="button" onClick={() => setDay(today)} className="h-10 shrink-0 rounded-2xl bg-soft px-3 text-sm font-bold text-deep">
             Hoy
           </button>
         )}
@@ -73,7 +67,7 @@ export function JobsPage() {
       {jobs.isPending ? (
         <Skeleton className="mb-4 h-20" />
       ) : (
-        <div className="mb-4 grid grid-cols-3 gap-2 rounded-[1.25rem] bg-surface p-4 ring-1 ring-line">
+        <div className="mb-4 flex flex-wrap justify-between gap-x-4 gap-y-3 rounded-[1.25rem] bg-surface p-4 ring-1 ring-line">
           <Stat label={valid.length === 1 ? 'vehículo' : 'vehículos'} value={String(valid.length)} />
           {isOwner && !worker ? <Stat label="entró" value={formatMoney(income)} /> : <Stat label="producido" value={formatMoney(valid.reduce((a, j) => a + (j.workers.find(w => w.userId === (worker ?? me.id))?.share ?? 0), 0))} />}
           {isOwner && !worker ? (
@@ -106,7 +100,7 @@ export function JobsPage() {
 
 const Stat = ({ label, value, tone }: { label: string; value: string; tone?: 'money' }) => (
   <div className="min-w-0">
-    <p className={cx('truncate text-lg font-bold tabular-nums', tone === 'money' && 'text-money')}>{value}</p>
+    <p className={cx('text-lg font-bold whitespace-nowrap tabular-nums', tone === 'money' && 'text-money')}>{value}</p>
     <p className="text-xs text-muted">{label}</p>
   </div>
 )

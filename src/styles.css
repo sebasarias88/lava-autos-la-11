@@ -2,8 +2,8 @@
 
 /* Design tokens — see DESIGN.md ("Azul eléctrico"): royal blue, cyan water shine, green only for money. */
 @theme {
-  --font-display: 'Bricolage Grotesque Variable', 'Figtree Variable', system-ui, sans-serif;
-  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-display: 'Outfit Variable', system-ui, sans-serif;
+  --font-sans: 'Outfit Variable', system-ui, sans-serif;
 
   --color-foam: #eef3ff; /* app background */
   --color-surface: #ffffff;

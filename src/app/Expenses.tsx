@@ -6,7 +6,9 @@ import { capitalize, dayToIso, formatDayMonth, formatMoney, methodLabel } from '
 import { addDays, todayLocal } from '@shared/time'
 import type { Expense, PayMethod } from '@shared/types'
 import { BackLink, PageHeader } from '@/components/brand'
+import { DateField } from '@/components/date'
 import { listItem, Page } from '@/components/motion'
+import { useConfirm } from '@/components/confirm'
 import { useToast } from '@/components/toast'
 import { Button, cx, EmptyState, ErrorBox, Field, IconButton, MoneyInput, Picker, Segmented, Sheet, SkeletonList, TextInput } from '@/components/ui'
 import { api, errorMessage } from '@/lib/api'
@@ -31,6 +33,7 @@ export function Expenses() {
   const [open, setOpen] = useState(false)
   const qc = useQueryClient()
   const toast = useToast()
+  const ask = useConfirm()
   const del = useMutation({
     mutationFn: (id: string) => api(`app/expenses/${id}`, { method: 'DELETE' }),
     onSuccess: () => Promise.all([qc.invalidateQueries({ queryKey: ['expenses'] }), qc.invalidateQueries({ queryKey: ['dashboard'] }), qc.invalidateQueries({ queryKey: ['report'] })]),
@@ -82,7 +85,7 @@ export function Expenses() {
                   type="button"
                   aria-label="Borrar gasto"
                   disabled={del.isPending}
-                  onClick={() => confirm(`¿Borrar el gasto de ${formatMoney(e.amount)}?`) && del.mutate(e.id)}
+                  onClick={async () => (await ask({ title: 'Borrar gasto', message: `¿Borrar el gasto de ${formatMoney(e.amount)} (${e.category})?`, confirmLabel: 'Borrar', danger: true })) && del.mutate(e.id)}
                   className="grid size-10 place-items-center rounded-full text-muted hover:bg-danger/8 hover:text-danger"
                 >
                   {del.isPending && del.variables === e.id ? <span className="size-4 rounded-full border-2 border-current border-r-transparent motion-safe:animate-spin" /> : <Trash2 className="size-4" />}
@@ -150,8 +153,8 @@ function ExpenseSheet({ open, onClose }: { open: boolean; onClose: () => void })
             ]}
           />
         </Field>
-        <Field label="Fecha" htmlFor="eday">
-          <input id="eday" type="date" value={day} max={todayLocal()} onChange={e => e.target.value && setDay(e.target.value)} className="h-12 w-full rounded-2xl bg-surface px-4 ring-1 ring-line" />
+        <Field label="Fecha">
+          <DateField label="Fecha" value={day} max={todayLocal()} onChange={setDay} className="justify-start" />
         </Field>
       </div>
     </Sheet>

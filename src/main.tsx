@@ -3,11 +3,11 @@ import { createRoot } from 'react-dom/client'
 import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { RouterProvider } from '@tanstack/react-router'
 import { MotionConfig } from 'motion/react'
-import '@fontsource-variable/bricolage-grotesque'
-import '@fontsource-variable/figtree'
+import '@fontsource-variable/outfit'
 import './styles.css'
 import { ApiError } from './lib/api'
 import { CelebrateProvider } from './components/celebrate'
+import { ConfirmProvider } from './components/confirm'
 import { ToastProvider } from './components/toast'
 import { router } from './router'
 
@@ -28,7 +28,9 @@ createRoot(document.getElementById('root')!).render(
       <MotionConfig reducedMotion="user">
         <ToastProvider>
           <CelebrateProvider>
-            <RouterProvider router={router} context={{ queryClient }} />
+            <ConfirmProvider>
+              <RouterProvider router={router} context={{ queryClient }} />
+            </ConfirmProvider>
           </CelebrateProvider>
         </ToastProvider>
       </MotionConfig>

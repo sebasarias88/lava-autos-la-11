@@ -11,7 +11,7 @@ export function Spinner({ className }: { className?: string }) {
   return <span aria-hidden className={cx('inline-block size-4 rounded-full border-2 border-current border-r-transparent motion-safe:animate-spin', className)} />
 }
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'whatsapp' | 'soft' | 'money'
+type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'whatsapp' | 'soft' | 'money' | 'destructive'
 const variants: Record<Variant, string> = {
   primary: 'bg-deep text-white shadow-[0_8px_18px_-10px_rgba(29,78,216,0.8)] hover:bg-deep-dark active:bg-deep-dark',
   secondary: 'bg-surface text-ink ring-1 ring-line hover:bg-soft/60',
@@ -20,6 +20,7 @@ const variants: Record<Variant, string> = {
   danger: 'bg-surface text-danger ring-1 ring-danger/30 hover:bg-danger/5',
   whatsapp: 'bg-whatsapp text-white hover:brightness-95',
   money: 'bg-money text-on-money hover:brightness-95',
+  destructive: 'bg-danger text-white hover:brightness-95',
 }
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

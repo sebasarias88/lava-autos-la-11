@@ -29,8 +29,8 @@ Vivo, limpio y moderno, como un carro recién lavado y brillado. Azul rey intens
 - Todo se apaga con "reducir movimiento" (`MotionConfig reducedMotion="user"` + media queries).
 
 ## Tipografía
-- **Bricolage Grotesque** (display): títulos, placas y cifras grandes.
-- **Figtree** (UI): todo lo demás. Números tabulares. Mínimo 16 px en inputs.
+- **Outfit** (variable) en toda la app: redonda, amigable y muy legible, con números claros. Títulos y cifras en 700, texto en 400–600.
+- Números tabulares en precios y horas. Mínimo 16 px en inputs (evita el zoom del iPhone).
 
 ## Interacción
 - Navegación inferior con el **+** grande al centro (nuevo servicio). Hojas inferiores (bottom sheets) en el celular, panel lateral en escritorio.
