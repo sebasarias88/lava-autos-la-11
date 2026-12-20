@@ -80,7 +80,7 @@ export function Reports() {
         <div className={cx('grid grid-cols-1 gap-5 transition-opacity lg:grid-cols-2', report.isFetching && 'opacity-60')} aria-busy={report.isFetching}>
           <HeroCard className="lg:col-span-2">
             <p className="text-sm font-semibold text-hero-text">Ganancia neta del periodo</p>
-            <AnimatedMoney value={r.net} className="block font-display text-[42px] leading-[1.05] font-bold tracking-tight" />
+            <AnimatedMoney value={r.net} className="block font-display text-[clamp(2.1rem,11.5vw,2.85rem)] leading-[1.05] font-bold tracking-tight" />
             <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
               <Kpi label="Ingresos" value={formatMoney(r.income)} />
               <Kpi label="Pago a lavadores" value={`−${formatMoney(r.workersCost)}`} />

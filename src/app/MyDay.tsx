@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import { dayToIso, formatMoney, formatShortDate, methodLabel } from '@shared/format'
 import { todayLocal } from '@shared/time'
 import type { Advance, Job, Payout, WasherSummary } from '@shared/types'
-import { AnimatedMoney, HeroCard, PageHeader } from '@/components/brand'
+import { AnimatedMoney, DotList, HeroCard, HeroStats, PageHeader } from '@/components/brand'
 import { ease, Page } from '@/components/motion'
 import { cx, EmptyState, ErrorBox, Skeleton, SkeletonList } from '@/components/ui'
 import { api, errorMessage } from '@/lib/api'
@@ -34,28 +34,18 @@ export function MyDay() {
           ) : (
             <HeroCard>
               <p className="text-sm font-semibold text-hero-text">Tu parte de hoy</p>
-              <AnimatedMoney value={s.today.earned} className="block font-display text-[46px] leading-[1.05] font-bold tracking-tight" />
-              <div className="mt-4 grid grid-cols-3 gap-2">
-                <div>
-                  <p className="text-lg font-bold">{s.today.jobs}</p>
-                  <p className="text-xs text-hero-text">{s.today.jobs === 1 ? 'carro' : 'carros'}</p>
-                </div>
-                <div>
-                  <p className="text-lg font-bold">{formatMoney(s.today.produced)}</p>
-                  <p className="text-xs text-hero-text">producido</p>
-                </div>
-                <div>
-                  <p className="text-lg font-bold">{me.commissionPct}%</p>
-                  <p className="text-xs text-hero-text">tu porcentaje</p>
-                </div>
-              </div>
+              <AnimatedMoney value={s.today.earned} className="block font-display text-[clamp(2.1rem,11.5vw,2.85rem)] leading-[1.05] font-bold tracking-tight" />
+              <HeroStats
+                items={[
+                  { value: s.today.jobs, label: s.today.jobs === 1 ? 'carro' : 'carros' },
+                  { value: formatMoney(s.today.produced), label: 'producido' },
+                  { value: `${me.commissionPct}%`, label: 'tu porcentaje' },
+                ]}
+              />
               <div className="mt-4 rounded-2xl bg-white/10 px-4 py-3">
                 <p className="text-xs text-hero-text">Te deben en total (sin pagar)</p>
-                <p className="text-2xl font-bold">{formatMoney(s.pending.balance)}</p>
-                <p className="text-xs text-hero-text">
-                  {s.pending.jobs} {s.pending.jobs === 1 ? 'servicio' : 'servicios'}
-                  {s.pending.advances ? ` · menos ${formatMoney(s.pending.advances)} de adelantos` : ''}
-                </p>
+                <p className="text-2xl font-bold whitespace-nowrap">{formatMoney(s.pending.balance)}</p>
+                <DotList className="block text-xs text-hero-text" parts={[`${s.pending.jobs} ${s.pending.jobs === 1 ? 'servicio' : 'servicios'}`, s.pending.advances > 0 && `menos ${formatMoney(s.pending.advances)} de adelantos`]} />
               </div>
             </HeroCard>
           )}

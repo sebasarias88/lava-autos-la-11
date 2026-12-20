@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { capitalize, dayToIso, displayPlate, firstName, formatLongDate, formatMoney, formatTime } from '@shared/format'
 import { todayLocal } from '@shared/time'
 import type { Job, OwnerDashboard, WasherSummary } from '@shared/types'
-import { AnimatedMoney, Avatar, HeroCard, Logo } from '@/components/brand'
+import { AnimatedMoney, Avatar, DotList, HeroCard, HeroStats, Logo } from '@/components/brand'
 import { ease, Page, Stagger, StaggerItem } from '@/components/motion'
 import { Button, cx, EmptyState, ErrorBox, Skeleton } from '@/components/ui'
 import { api, errorMessage } from '@/lib/api'
@@ -63,7 +63,7 @@ function OwnerHome() {
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="text-sm font-semibold text-hero-text">Entró hoy</p>
-                  <AnimatedMoney value={d.income} className="block font-display text-[44px] leading-[1.05] font-bold tracking-tight" />
+                  <AnimatedMoney value={d.income} className="block font-display text-[clamp(2.1rem,11.5vw,2.85rem)] leading-[1.05] font-bold tracking-tight" />
                 </div>
                 {diff != null && (
                   <span className="mt-1 inline-flex items-center gap-0.5 rounded-full bg-white/12 px-2.5 py-1 text-xs font-bold">
@@ -72,25 +72,18 @@ function OwnerHome() {
                   </span>
                 )}
               </div>
-              <div className="mt-4 grid grid-cols-3 gap-3">
-                <div>
-                  <AnimatedMoney value={d.profit} className="block text-lg font-bold" />
-                  <p className="text-xs text-hero-text">tu ganancia</p>
-                </div>
-                <div>
-                  <p className="text-lg font-bold">{d.jobs}</p>
-                  <p className="text-xs text-hero-text">{d.jobs === 1 ? 'vehículo' : 'vehículos'}</p>
-                </div>
-                <div>
-                  <AnimatedMoney value={d.workersCost} className="block text-lg font-bold" />
-                  <p className="text-xs text-hero-text">lavadores</p>
-                </div>
-              </div>
+              <HeroStats
+                items={[
+                  { value: <AnimatedMoney value={d.profit} />, label: 'tu ganancia' },
+                  { value: <AnimatedMoney value={d.workersCost} />, label: 'lavadores' },
+                  { value: d.jobs, label: d.jobs === 1 ? 'vehículo' : 'vehículos' },
+                ]}
+              />
               <div className="mt-4">
                 <div className="flex h-2 overflow-hidden rounded-full bg-white/15">
                   <motion.div className="h-full rounded-full bg-white" initial={{ width: 0 }} animate={{ width: `${cashPct}%` }} transition={{ duration: 0.9, ease, delay: 0.2 }} />
                 </div>
-                <div className="mt-1.5 flex justify-between gap-2 text-xs text-hero-text">
+                <div className="mt-1.5 flex flex-wrap justify-between gap-x-3 gap-y-0.5 text-xs text-hero-text">
                   <span>Efectivo {formatMoney(d.collected.cash)}</span>
                   <span>Transferencia {formatMoney(d.collected.transfer)}</span>
                 </div>
@@ -149,14 +142,11 @@ function OwnerHome() {
                   <StaggerItem key={b.user.id} className={cx('flex items-center gap-3 px-4 py-3', i > 0 && 'border-t border-line')}>
                     <Avatar name={b.user.name} color={b.user.color} />
                     <div className="min-w-0 flex-1">
-                      <p className="flex items-center gap-2 font-bold">
+                      <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-bold">
                         {b.user.name}
                         {b.due && b.balance > 0 && <span className="rounded-full bg-amber-soft px-2 py-0.5 text-[10px] font-bold text-amber uppercase">Toca pagar</span>}
                       </p>
-                      <p className="text-xs text-muted">
-                        Hoy {b.todayJobs} {b.todayJobs === 1 ? 'carro' : 'carros'}
-                        {b.advances ? ` · adelantos ${formatMoney(b.advances)}` : ''}
-                      </p>
+                      <DotList className="block text-xs text-muted" parts={[`Hoy ${b.todayJobs} ${b.todayJobs === 1 ? 'carro' : 'carros'}`, b.advances > 0 && `adelantos ${formatMoney(b.advances)}`]} />
                     </div>
                     <span className={cx('font-bold tabular-nums', b.balance > 0 ? 'text-money' : 'text-muted')}>{formatMoney(b.balance)}</span>
                     <Button size="sm" variant="soft" disabled={b.balance <= 0 && b.earnings <= 0} onClick={() => setPay(b.user.id)}>
@@ -243,10 +233,14 @@ function WasherHome() {
         ) : (
           <HeroCard className="transition active:scale-[0.99]">
             <p className="text-sm font-semibold text-hero-text">Llevas ganado hoy</p>
-            <AnimatedMoney value={s.today.earned} className="block font-display text-[44px] leading-[1.05] font-bold tracking-tight" />
-            <p className="mt-2 text-sm text-hero-text">
-              {s.today.jobs} {s.today.jobs === 1 ? 'carro' : 'carros'} · {me.commissionPct}% · Pendiente por cobrarle al dueño: <strong className="text-white">{formatMoney(s.pending.balance)}</strong>
-            </p>
+            <AnimatedMoney value={s.today.earned} className="block font-display text-[clamp(2.1rem,11.5vw,2.85rem)] leading-[1.05] font-bold tracking-tight" />
+            <HeroStats
+              items={[
+                { value: s.today.jobs, label: s.today.jobs === 1 ? 'carro hoy' : 'carros hoy' },
+                { value: `${me.commissionPct}%`, label: 'tu porcentaje' },
+                { value: formatMoney(s.pending.balance), label: 'te deben en total' },
+              ]}
+            />
           </HeroCard>
         )}
       </Link>

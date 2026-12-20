@@ -10,7 +10,7 @@ import { cx } from './ui'
 export function Logo({ className }: { className?: string }) {
   return (
     <span className={cx('grid size-10 shrink-0 place-items-center rounded-xl bg-deep', className)} aria-hidden>
-      <svg viewBox="0 0 24 24" className="size-[55%]" fill="none" stroke="#14B8C4" strokeWidth="2.2" strokeLinejoin="round">
+      <svg viewBox="0 0 24 24" className="size-[55%]" fill="none" stroke="var(--color-aqua)" strokeWidth="2.2" strokeLinejoin="round">
         <path d="M12 3c3.5 4.2 6 7.4 6 10.5a6 6 0 0 1-12 0C6 10.4 8.5 7.2 12 3z" />
         <path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2" strokeLinecap="round" />
       </svg>
@@ -86,8 +86,8 @@ export function AnimatedMoney({ value, className }: { value: number; className?:
 /** Deep-blue hero card with drifting bubbles. */
 export function HeroCard({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <section className={cx('relative isolate overflow-hidden rounded-[1.6rem] bg-deep p-5 text-white shadow-[0_18px_40px_-18px_rgba(10,77,122,0.55)]', className)}>
-      <svg aria-hidden className="pointer-events-none absolute -top-10 -right-10 -z-10 size-48 opacity-25" viewBox="0 0 140 140" fill="none" stroke="#14B8C4" strokeWidth="1.6">
+    <section className={cx('relative isolate overflow-hidden rounded-[1.6rem] bg-hero p-5 text-on-hero shadow-hero', className)}>
+      <svg aria-hidden className="pointer-events-none absolute -top-10 -right-10 -z-10 size-48 opacity-25" viewBox="0 0 140 140" fill="none" stroke="var(--color-aqua)" strokeWidth="1.6">
         <circle className="bubble" cx="70" cy="70" r="44" />
         <circle className="bubble [animation-delay:-3s]" cx="114" cy="118" r="14" />
         <circle className="bubble [animation-delay:-6s]" cx="22" cy="112" r="7" />
@@ -116,5 +116,34 @@ export function BackLink({ to = '/mas', label = 'Más' }: { to?: string; label?:
     <Link to={to} className="mb-2 inline-flex h-8 items-center gap-1 text-sm font-semibold text-deep md:hidden">
       <ChevronLeft className="size-4" /> {label}
     </Link>
+  )
+}
+
+/** Small figures under a hero number. Wraps to a new line instead of colliding on narrow phones. */
+export function HeroStats({ items, className }: { items: { value: ReactNode; label: string }[]; className?: string }) {
+  return (
+    <div className={cx('mt-4 flex flex-wrap justify-between gap-x-5 gap-y-3', className)}>
+      {items.map((it, i) => (
+        <div key={i} className="min-w-0">
+          <div className="text-[17px] leading-tight font-bold whitespace-nowrap tabular-nums">{it.value}</div>
+          <p className="text-xs text-hero-text">{it.label}</p>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/** "a · b · c" where each part never breaks inside (e.g. "−$10.000 adelantos"). */
+export function DotList({ parts, className }: { parts: (string | false | null | undefined)[]; className?: string }) {
+  const list = parts.filter((p): p is string => !!p)
+  return (
+    <span className={className}>
+      {list.map((p, i) => (
+        <span key={i}>
+          {i > 0 && ' · '}
+          <span className="whitespace-nowrap">{p}</span>
+        </span>
+      ))}
+    </span>
   )
 }

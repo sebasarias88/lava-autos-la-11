@@ -24,8 +24,17 @@
   --color-amber-soft: #fdf0d5;
   --color-danger: #b42318;
   --color-whatsapp: #1f8f4e;
+  --color-on-money: #ffffff; /* text on money buttons */
+  --color-on-hero: #ffffff; /* text on hero cards */
+  --color-hero: #0a4d7a; /* fallback colour of hero cards */
+  --shadow-hero: 0 18px 40px -18px rgb(10 77 122 / 0.55);
 
   --radius-card: 1.25rem;
+}
+
+/* Hero cards can be a solid colour or a gradient: the theme sets --hero-bg. */
+@utility bg-hero {
+  background: var(--hero-bg, var(--color-hero));
 }
 
 @layer base {

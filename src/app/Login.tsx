@@ -31,8 +31,8 @@ export function Login({ setupNeeded }: { setupNeeded: boolean }) {
 
   return (
     <main className="min-h-dvh md:grid md:grid-cols-[1.1fr_1fr]">
-      <div className="relative isolate overflow-hidden bg-deep px-6 pt-[max(2.5rem,env(safe-area-inset-top))] pb-16 text-white md:flex md:flex-col md:justify-end md:p-14">
-        <svg aria-hidden className="absolute -top-16 -right-20 -z-10 size-[26rem] opacity-25" viewBox="0 0 140 140" fill="none" stroke="#14B8C4" strokeWidth="0.8">
+      <div className="relative isolate overflow-hidden bg-hero px-6 pt-[max(2.5rem,env(safe-area-inset-top))] pb-16 md:flex md:flex-col md:justify-end md:p-14 text-on-hero">
+        <svg aria-hidden className="absolute -top-16 -right-20 -z-10 size-[26rem] opacity-25" viewBox="0 0 140 140" fill="none" stroke="var(--color-aqua)" strokeWidth="0.8">
           <circle className="bubble" cx="70" cy="70" r="44" />
           <circle className="bubble [animation-delay:-3s]" cx="118" cy="120" r="12" />
           <circle className="bubble [animation-delay:-5s]" cx="24" cy="116" r="6" />

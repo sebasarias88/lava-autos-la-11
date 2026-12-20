@@ -1,4 +1,3 @@
-import { ChevronRight } from 'lucide-react'
 import { motion } from 'motion/react'
 import { formatMoney, formatTime } from '@shared/format'
 import type { Job } from '@shared/types'
@@ -24,25 +23,24 @@ export function JobCard({ job, showMoney = 'total', actions = true, onCollect }:
   const cancelled = job.status === 'cancelled'
   return (
     <motion.article layout {...listItem} className={cx('overflow-hidden rounded-[1.25rem] bg-surface ring-1 ring-line', cancelled && 'opacity-60')}>
-      <button type="button" onClick={() => openJob(job.id)} className="flex w-full items-center gap-3 px-4 pt-3.5 pb-3 text-left">
-        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-foam text-deep">
+      <button type="button" onClick={() => openJob(job.id)} className="flex w-full items-start gap-3 px-4 pt-3.5 pb-3 text-left">
+        <span className="mt-0.5 grid size-11 shrink-0 place-items-center rounded-2xl bg-soft text-deep">
           <VehicleIcon type={job.vehicleType} className="size-6" />
         </span>
-        <span className="min-w-0 flex-1">
-          <span className="flex min-w-0 items-center gap-2">
-            <Plate plate={job.plate} className={cx('text-[17px]', cancelled && 'line-through')} />
-            {job.customerName && <span className="min-w-0 truncate text-sm text-muted">· {job.customerName}</span>}
+        <span className="flex min-w-0 flex-1 flex-col gap-1">
+          <span className="flex items-baseline gap-2">
+            <Plate plate={job.plate} className={cx('shrink-0 text-[17px]', cancelled && 'line-through')} />
+            <span className="min-w-0 flex-1 truncate text-sm text-muted">{job.customerName ?? ''}</span>
+            {showMoney === 'total' && <span className="shrink-0 font-bold whitespace-nowrap tabular-nums">{formatMoney(job.total)}</span>}
+            {showMoney === 'mine' && mine?.earning != null && <span className="shrink-0 font-bold whitespace-nowrap text-money tabular-nums">+{formatMoney(mine.earning)}</span>}
           </span>
-          <span className="block truncate text-[13px] text-muted">
+          <span className="truncate text-[13px] text-muted">
             {formatTime(job.createdAt)} · {job.services.map(s => s.name).join(' + ') || 'Servicio'}
           </span>
+          <span className="flex flex-wrap gap-1.5">
+            <StatusChip status={job.status} unpaid={me.role === 'owner' && !job.paid} />
+          </span>
         </span>
-        <span className="flex shrink-0 flex-col items-end gap-1">
-          {showMoney === 'total' && <span className="font-bold tabular-nums">{formatMoney(job.total)}</span>}
-          {showMoney === 'mine' && mine?.earning != null && <span className="font-bold text-money tabular-nums">+{formatMoney(mine.earning)}</span>}
-          <StatusChip status={job.status} unpaid={me.role === 'owner' && !job.paid} />
-        </span>
-        <ChevronRight className="size-4 shrink-0 text-muted/60" aria-hidden />
       </button>
       {(job.workers.length > 0 || (actions && (step || canCollect))) && (
         <div className="flex items-center gap-2 border-t border-line/70 px-4 py-2.5">

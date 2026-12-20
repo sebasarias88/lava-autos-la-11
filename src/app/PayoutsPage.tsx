@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { dayToIso, formatDayMonth, formatMoney, formatShortDate, methodLabel, payEveryLabel } from '@shared/format'
 import type { Advance, PayMethod, Payout, WorkerBalance } from '@shared/types'
-import { AnimatedMoney, Avatar, PageHeader } from '@/components/brand'
+import { AnimatedMoney, Avatar, DotList, PageHeader } from '@/components/brand'
 import { listItem, Page, Stagger, StaggerItem } from '@/components/motion'
 import { useToast } from '@/components/toast'
 import { Button, cx, EmptyState, ErrorBox, Field, MoneyInput, Picker, Segmented, Sheet, Skeleton, SkeletonList, TextInput } from '@/components/ui'
@@ -120,10 +120,7 @@ export function PayoutsPage() {
                   <li key={p.id} className={cx('flex items-center gap-3 px-4 py-3', i > 0 && 'border-t border-line')}>
                     <div className="min-w-0 flex-1">
                       <p className="font-semibold">{p.userName}</p>
-                      <p className="truncate text-xs text-muted">
-                        {formatShortDate(p.createdAt)} · {p.jobsCount} servicios · {methodLabel[p.method]}
-                        {p.advances ? ` · −${formatMoney(p.advances)} adelantos` : ''}
-                      </p>
+                      <DotList className="block text-xs text-muted" parts={[formatShortDate(p.createdAt), `${p.jobsCount} servicios`, methodLabel[p.method], p.advances > 0 && `−${formatMoney(p.advances)} adelantos`]} />
                     </div>
                     <span className="font-bold text-money tabular-nums">{formatMoney(p.amount)}</span>
                     {i < 10 && (
@@ -172,13 +169,12 @@ function BalanceCard({ b, onPay }: { b: WorkerBalance; onPay: () => void }) {
         {b.due && b.balance > 0 && <span className="rounded-full bg-amber-soft px-2.5 py-1 text-[11px] font-bold text-amber">Toca pagar</span>}
       </div>
       <div className="mt-4 flex items-end justify-between gap-3">
-        <div>
-          <AnimatedMoney value={b.balance} className={cx('block font-display text-3xl font-bold tracking-tight', b.balance > 0 ? 'text-money' : 'text-muted')} />
-          <p className="text-xs text-muted">
-            {b.jobs} {b.jobs === 1 ? 'servicio' : 'servicios'} · produjo {formatMoney(b.produced)}
-            {b.advances ? ` · −${formatMoney(b.advances)} adelantos` : ''}
-            {b.since ? ` · desde ${formatDayMonth(dayToIso(b.since))}` : ''}
-          </p>
+        <div className="min-w-0">
+          <AnimatedMoney value={b.balance} className={cx('block font-display text-3xl font-bold tracking-tight whitespace-nowrap', b.balance > 0 ? 'text-money' : 'text-muted')} />
+          <DotList
+            className="block text-xs text-muted"
+            parts={[`${b.jobs} ${b.jobs === 1 ? 'servicio' : 'servicios'}`, `produjo ${formatMoney(b.produced)}`, b.advances > 0 && `−${formatMoney(b.advances)} adelantos`, b.since && `desde ${formatDayMonth(dayToIso(b.since))}`]}
+          />
         </div>
         <Button size="md" variant={b.balance > 0 ? 'primary' : 'secondary'} disabled={b.earnings <= 0} onClick={onPay}>
           Pagar

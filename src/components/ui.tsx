@@ -19,7 +19,7 @@ const variants: Record<Variant, string> = {
   ghost: 'text-ink hover:bg-soft/70',
   danger: 'bg-surface text-danger ring-1 ring-danger/30 hover:bg-danger/5',
   whatsapp: 'bg-whatsapp text-white hover:brightness-95',
-  money: 'bg-money text-white hover:brightness-95',
+  money: 'bg-money text-on-money hover:brightness-95',
 }
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
