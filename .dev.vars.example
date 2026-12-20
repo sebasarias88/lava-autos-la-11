@@ -1,0 +1,2 @@
+# Local secrets for `pnpm dev` (copy to .dev.vars). `pnpm setup:push` writes VAPID_PRIVATE_KEY here.
+VAPID_PRIVATE_KEY=''

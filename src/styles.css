@@ -1,0 +1,178 @@
+@import 'tailwindcss';
+
+/* Design tokens — see DESIGN.md ("Azul eléctrico"): royal blue, cyan water shine, green only for money. */
+@theme {
+  --font-display: 'Outfit Variable', system-ui, sans-serif;
+  --font-sans: 'Outfit Variable', system-ui, sans-serif;
+
+  --color-foam: #eef3ff; /* app background */
+  --color-surface: #ffffff;
+  --color-ink: #0b1736; /* text */
+  --color-muted: #4b5878; /* secondary text (AA on foam and white) */
+  --color-line: #dce4f7; /* borders */
+  --color-chip: #e8eefb; /* neutral fills */
+  --color-deep: #1d4ed8; /* primary: buttons, selected, hero cards */
+  --color-deep-dark: #1e40af;
+  --color-soft: #dce7ff; /* soft blue fills, selected chips */
+  --color-hero-text: #dbeafe; /* secondary text on deep */
+  --color-aqua: #22d3ee; /* water details (decor only, never text on white) */
+  --color-aqua-soft: #cffafe;
+  --color-aqua-ink: #0e7490;
+  --color-money: #15803d; /* money earned */
+  --color-money-soft: #dcfce7;
+  --color-amber: #b45309; /* waiting for payment */
+  --color-amber-soft: #fef3c7;
+  --color-danger: #b42318;
+  --color-whatsapp: #1f8f4e;
+  --color-on-money: #ffffff; /* text on money buttons */
+  --color-on-hero: #ffffff; /* text on hero cards */
+  --color-hero: #1d4ed8; /* fallback colour of hero cards */
+  --shadow-hero: 0 20px 40px -16px rgb(37 99 235 / 0.6);
+
+  --radius-card: 1.25rem;
+}
+
+/* Hero cards: royal blue with a cyan shine in the corner, like light on a freshly washed car. */
+:root {
+  --hero-bg: radial-gradient(120% 90% at 100% 0%, #22d3ee 0%, transparent 55%), linear-gradient(135deg, #1e3fbf 0%, #2563eb 100%);
+}
+@utility bg-hero {
+  background: var(--hero-bg, var(--color-hero));
+}
+
+@layer base {
+  html {
+    background: var(--color-foam);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-deep);
+    outline-offset: 2px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Bottom sheet (phone) / side panel (desktop) entrance. */
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sheet[open] > div {
+    animation: sheet-up 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  }
+  dialog.sheet[open]::backdrop {
+    animation: fade 220ms ease-out;
+  }
+  @media (min-width: 48rem) {
+    dialog.sheet[open] > div {
+      animation-name: sheet-left;
+    }
+  }
+  .toast {
+    animation: sheet-down 220ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+@keyframes sheet-down {
+  from {
+    transform: translateY(-16px) scale(0.98);
+    opacity: 0;
+  }
+}
+@keyframes sheet-left {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+dialog.sheet::backdrop {
+  background: rgb(11 34 51 / 0.4);
+  backdrop-filter: blur(2px);
+}
+input[type='date'] {
+  font-size: 16px;
+  min-height: 3rem;
+}
+/* ---------------------------------------------------------------- effects (all respect "reduce motion") */
+.rise {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bubble {
+    animation: bubble 9s ease-in-out infinite;
+  }
+  /* Small bubbles rising through the hero cards. */
+  .rise {
+    display: block;
+    opacity: 0;
+    animation: rise 7s ease-in infinite;
+  }
+  /* A soft light sweep across the hero, like the shine on a freshly washed car. */
+  .hero-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.18) 48%, transparent 60%);
+    transform: translateX(-120%);
+    animation: shine 7s cubic-bezier(0.4, 0, 0.2, 1) 1.2s infinite;
+    pointer-events: none;
+  }
+  /* Skeletons shimmer instead of blinking. */
+  .shimmer {
+    background-image: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.55) 50%, transparent 80%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+}
+@keyframes bubble {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes rise {
+  0% {
+    transform: translateY(20px) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-260px) scale(1.1);
+    opacity: 0;
+  }
+}
+@keyframes shine {
+  0% {
+    transform: translateX(-120%);
+  }
+  22%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
