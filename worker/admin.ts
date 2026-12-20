@@ -13,7 +13,7 @@ import { createAdvance, toSupply } from './money'
 
 export const adminRouter = new Router()
 
-const COLORS = ['#0A4D7A', '#0E7C86', '#B45309', '#7C3AED', '#BE185D', '#15803D', '#1D4ED8', '#9A3412']
+const COLORS = ['#1D4ED8', '#0E7490', '#C2410C', '#7C3AED', '#BE185D', '#15803D', '#0F766E', '#9A3412']
 
 // ---------------------------------------------------------------- washers
 

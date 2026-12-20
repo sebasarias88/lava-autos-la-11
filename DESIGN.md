@@ -1,25 +1,32 @@
-# Diseño — Lava Autos La 11 ("Espuma")
+# Diseño — Lava Autos La 11 ("Azul eléctrico")
 
 ## Ambiente
-Limpio, fresco y moderno, como un carro recién lavado. Claro por defecto (se lee al sol en el patio). Agua y espuma en detalles (burbujas en las tarjetas principales, gota en el logo), nunca como decoración pesada.
+Vivo, limpio y moderno, como un carro recién lavado y brillado. Azul rey intenso con brillo cian; claro por defecto (se lee al sol en el patio). Agua en los detalles: burbujas que suben en las tarjetas principales, un barrido de luz de vez en cuando, gota en el logo.
 
 ## Paleta (tokens en `src/styles.css`)
 | Token | Hex | Uso |
 |---|---|---|
-| foam | #F3F7FA | Fondo general |
+| foam | #EEF3FF | Fondo general |
 | surface | #FFFFFF | Tarjetas |
-| ink | #0B2233 | Texto |
-| muted | #5B6B78 | Texto secundario (AA) |
-| line | #E2E9EF | Bordes |
-| chip | #EEF2F5 | Rellenos neutros |
-| deep | #0A4D7A | Principal: botones, seleccionado, tarjetas héroe |
-| soft | #E6F1F8 | Rellenos azules suaves |
-| aqua | #14B8C4 | Detalles de agua (solo decoración) |
-| aqua-soft / aqua-ink | #DDF6F8 / #0A6B73 | Estado "Lavando" |
-| money / money-soft | #2F7A12 / #E7F7D6 | **Solo plata**: ganancias, cobrar, pagos |
-| amber / amber-soft | #A15C07 / #FDF0D5 | Por cobrar, toca pagar, poco inventario |
+| ink | #0B1736 | Texto |
+| muted | #4B5878 | Texto secundario (AA) |
+| line | #DCE4F7 | Bordes |
+| chip | #E8EEFB | Rellenos neutros |
+| deep | #1D4ED8 | Principal: botones, seleccionado |
+| hero (`--hero-bg`) | #1E3FBF→#2563EB + brillo #22D3EE | Tarjetas principales, logo, botón + |
+| soft | #DCE7FF | Rellenos azules suaves |
+| aqua | #22D3EE | Brillo / detalles de agua (solo decoración) |
+| aqua-soft / aqua-ink | #CFFAFE / #0E7490 | Estado "Lavando" |
+| money / money-soft | #15803D / #DCFCE7 | **Solo plata**: ganancias, cobrar, pagos |
+| amber / amber-soft | #B45309 / #FEF3C7 | Por cobrar, toca pagar, poco inventario |
 | danger | #B42318 | Anular, errores |
 | whatsapp | #1F8F4E | Botones de WhatsApp |
+
+## Efectos
+- Tarjetas principales: burbujas que suben y un barrido de luz cada ~7 s.
+- Celebración (`useCelebrate`) al registrar un vehículo, cobrar y pagar a un lavador: el check se dibuja y estallan burbujas (1,5 s, se toca para saltar).
+- Tarjetas que se encogen al tocarlas (spring), el estado cambia con una transición, el + gira al tocarlo, esqueletos con brillo.
+- Todo se apaga con "reducir movimiento" (`MotionConfig reducedMotion="user"` + media queries).
 
 ## Tipografía
 - **Bricolage Grotesque** (display): títulos, placas y cifras grandes.
@@ -29,7 +36,7 @@ Limpio, fresco y moderno, como un carro recién lavado. Claro por defecto (se le
 - Navegación inferior con el **+** grande al centro (nuevo servicio). Hojas inferiores (bottom sheets) en el celular, panel lateral en escritorio.
 - Objetivos táctiles ≥ 44 px (manos mojadas). Botón principal sólido azul con texto blanco.
 - Motion: listas que entran escalonadas, tarjetas que salen suaves, cifras que cuentan hacia arriba, indicador de pestaña que se desliza. `MotionConfig reducedMotion="user"`.
-- Estados: En espera (gris) → Lavando (aqua, punto pulsando) → Listo (azul) → Entregado (gris) · Por cobrar (ámbar).
+- Estados: En espera (gris) → Lavando (cian, punto pulsando) → Listo (azul) → Entregado (gris) · Por cobrar (ámbar).
 
 ## Escritorio
 Barra lateral con todas las secciones, contenido en dos columnas.

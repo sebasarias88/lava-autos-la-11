@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { formatMoney, formatTime } from '@shared/format'
 import type { Job } from '@shared/types'
 import { Avatar, Plate, StatusChip, VehicleIcon } from '@/components/brand'
@@ -22,8 +22,8 @@ export function JobCard({ job, showMoney = 'total', actions = true, onCollect }:
   const canCollect = me.role === 'owner' && !job.paid && job.status !== 'cancelled'
   const cancelled = job.status === 'cancelled'
   return (
-    <motion.article layout {...listItem} className={cx('overflow-hidden rounded-[1.25rem] bg-surface ring-1 ring-line', cancelled && 'opacity-60')}>
-      <button type="button" onClick={() => openJob(job.id)} className="flex w-full items-start gap-3 px-4 pt-3.5 pb-3 text-left">
+    <motion.article layout {...listItem} className={cx('overflow-hidden rounded-[1.25rem] bg-surface shadow-[0_1px_2px_rgba(11,23,54,0.04),0_8px_24px_-18px_rgba(29,78,216,0.35)] ring-1 ring-line', cancelled && 'opacity-60')}>
+      <motion.button type="button" whileTap={{ scale: 0.985 }} transition={{ type: 'spring', stiffness: 500, damping: 30 }} onClick={() => openJob(job.id)} className="flex w-full items-start gap-3 px-4 pt-3.5 pb-3 text-left">
         <span className="mt-0.5 grid size-11 shrink-0 place-items-center rounded-2xl bg-soft text-deep">
           <VehicleIcon type={job.vehicleType} className="size-6" />
         </span>
@@ -38,10 +38,14 @@ export function JobCard({ job, showMoney = 'total', actions = true, onCollect }:
             {formatTime(job.createdAt)} · {job.services.map(s => s.name).join(' + ') || 'Servicio'}
           </span>
           <span className="flex flex-wrap gap-1.5">
-            <StatusChip status={job.status} unpaid={me.role === 'owner' && !job.paid} />
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span key={`${job.status}-${job.paid}`} initial={{ opacity: 0, y: 6, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.9 }} transition={{ duration: 0.25 }}>
+                <StatusChip status={job.status} unpaid={me.role === 'owner' && !job.paid} />
+              </motion.span>
+            </AnimatePresence>
           </span>
         </span>
-      </button>
+      </motion.button>
       {(job.workers.length > 0 || (actions && (step || canCollect))) && (
         <div className="flex items-center gap-2 border-t border-line/70 px-4 py-2.5">
           <span className="flex min-w-0 flex-1 items-center gap-1.5">

@@ -8,6 +8,7 @@ import { equalShares, sumValues } from '@shared/split'
 import type { Job, NewJobInput, PlateLookup, VehicleType } from '@shared/types'
 import { Avatar, VehicleIcon } from '@/components/brand'
 import { ease } from '@/components/motion'
+import { useCelebrate } from '@/components/celebrate'
 import { useToast } from '@/components/toast'
 import { Button, cx, Field, MoneyInput, Sheet, Spinner, TextArea, TextInput } from '@/components/ui'
 import { api, errorMessage } from '@/lib/api'
@@ -32,6 +33,7 @@ function JobForm({ edit, onDone }: { edit?: Job; onDone: () => void; onCreated?:
   const me = useAuth().data!.user!
   const isOwner = me.role === 'owner'
   const toast = useToast()
+  const celebrate = useCelebrate()
   const qc = useQueryClient()
   const updated = useJobUpdated()
   const activeWorkers = boot!.workers.filter(w => w.active)
@@ -128,7 +130,8 @@ function JobForm({ edit, onDone }: { edit?: Job; onDone: () => void; onCreated?:
       }
       await updated(last)
       qc.invalidateQueries({ queryKey: ['plate'] })
-      toast(edit ? 'Cambios guardados' : `${displayPlate(normalized)} registrado · ${formatMoney(total)}`)
+      if (edit) toast('Cambios guardados')
+      else celebrate({ title: `${displayPlate(normalized)} registrado`, subtitle: formatMoney(total), tone: 'blue' })
       onDone()
     } catch (e) {
       if (!edit && isNetworkError(e)) {
@@ -194,7 +197,7 @@ function JobForm({ edit, onDone }: { edit?: Job; onDone: () => void; onCreated?:
                 touched.current.type = true
                 setType(t)
               }}
-              className={cx('flex h-[4.5rem] flex-col items-center justify-center gap-1 rounded-2xl text-sm font-bold transition-all active:scale-[0.97]', type === t ? 'bg-deep text-white shadow-[0_8px_18px_-10px_rgba(10,77,122,0.8)]' : 'bg-surface text-ink ring-1 ring-line')}
+              className={cx('flex h-[4.5rem] flex-col items-center justify-center gap-1 rounded-2xl text-sm font-bold transition-all active:scale-[0.97]', type === t ? 'bg-deep text-white shadow-[0_8px_18px_-10px_rgba(37,99,235,0.8)]' : 'bg-surface text-ink ring-1 ring-line')}
             >
               <VehicleIcon type={t} className="size-6" />
               {vehicleLabel[t]}

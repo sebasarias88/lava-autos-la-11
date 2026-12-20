@@ -13,7 +13,7 @@ CREATE TABLE users (
   phone TEXT,
   commission_pct INTEGER NOT NULL DEFAULT 50 CHECK (commission_pct BETWEEN 0 AND 100),
   pay_every_days INTEGER NOT NULL DEFAULT 1, -- 1 = daily, 2, 3, 7…; 0 = accumulate until the owner decides
-  color TEXT NOT NULL DEFAULT '#0A4D7A',
+  color TEXT NOT NULL DEFAULT '#1D4ED8',
   active INTEGER NOT NULL DEFAULT 1,
   created_at TEXT NOT NULL
 );

@@ -1,38 +1,41 @@
 @import 'tailwindcss';
 
-/* Design tokens — see DESIGN.md ("Espuma"): cold white, deep blue, aqua water details, green only for money. */
+/* Design tokens — see DESIGN.md ("Azul eléctrico"): royal blue, cyan water shine, green only for money. */
 @theme {
   --font-display: 'Bricolage Grotesque Variable', 'Figtree Variable', system-ui, sans-serif;
   --font-sans: 'Figtree Variable', system-ui, sans-serif;
 
-  --color-foam: #f3f7fa; /* app background */
+  --color-foam: #eef3ff; /* app background */
   --color-surface: #ffffff;
-  --color-ink: #0b2233; /* text */
-  --color-muted: #5b6b78; /* secondary text (AA on foam and white) */
-  --color-line: #e2e9ef; /* borders */
-  --color-chip: #eef2f5; /* neutral fills */
-  --color-deep: #0a4d7a; /* primary: buttons, selected, hero cards */
-  --color-deep-dark: #083d61;
-  --color-soft: #e6f1f8; /* soft blue fills, selected chips */
-  --color-hero-text: #cfe3f0; /* secondary text on deep */
-  --color-aqua: #14b8c4; /* water details (decor only, never text on white) */
-  --color-aqua-soft: #ddf6f8;
-  --color-aqua-ink: #0a6b73;
-  --color-money: #2f7a12; /* money earned */
-  --color-money-soft: #e7f7d6;
-  --color-amber: #a15c07; /* waiting for payment */
-  --color-amber-soft: #fdf0d5;
+  --color-ink: #0b1736; /* text */
+  --color-muted: #4b5878; /* secondary text (AA on foam and white) */
+  --color-line: #dce4f7; /* borders */
+  --color-chip: #e8eefb; /* neutral fills */
+  --color-deep: #1d4ed8; /* primary: buttons, selected, hero cards */
+  --color-deep-dark: #1e40af;
+  --color-soft: #dce7ff; /* soft blue fills, selected chips */
+  --color-hero-text: #dbeafe; /* secondary text on deep */
+  --color-aqua: #22d3ee; /* water details (decor only, never text on white) */
+  --color-aqua-soft: #cffafe;
+  --color-aqua-ink: #0e7490;
+  --color-money: #15803d; /* money earned */
+  --color-money-soft: #dcfce7;
+  --color-amber: #b45309; /* waiting for payment */
+  --color-amber-soft: #fef3c7;
   --color-danger: #b42318;
   --color-whatsapp: #1f8f4e;
   --color-on-money: #ffffff; /* text on money buttons */
   --color-on-hero: #ffffff; /* text on hero cards */
-  --color-hero: #0a4d7a; /* fallback colour of hero cards */
-  --shadow-hero: 0 18px 40px -18px rgb(10 77 122 / 0.55);
+  --color-hero: #1d4ed8; /* fallback colour of hero cards */
+  --shadow-hero: 0 20px 40px -16px rgb(37 99 235 / 0.6);
 
   --radius-card: 1.25rem;
 }
 
-/* Hero cards can be a solid colour or a gradient: the theme sets --hero-bg. */
+/* Hero cards: royal blue with a cyan shine in the corner, like light on a freshly washed car. */
+:root {
+  --hero-bg: radial-gradient(120% 90% at 100% 0%, #22d3ee 0%, transparent 55%), linear-gradient(135deg, #1e3fbf 0%, #2563eb 100%);
+}
 @utility bg-hero {
   background: var(--hero-bg, var(--color-hero));
 }
@@ -102,10 +105,36 @@ input[type='date'] {
   font-size: 16px;
   min-height: 3rem;
 }
-/* Bubbles drifting in the hero cards (decor). */
+/* ---------------------------------------------------------------- effects (all respect "reduce motion") */
+.rise {
+  display: none;
+}
 @media (prefers-reduced-motion: no-preference) {
   .bubble {
     animation: bubble 9s ease-in-out infinite;
+  }
+  /* Small bubbles rising through the hero cards. */
+  .rise {
+    display: block;
+    opacity: 0;
+    animation: rise 7s ease-in infinite;
+  }
+  /* A soft light sweep across the hero, like the shine on a freshly washed car. */
+  .hero-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.18) 48%, transparent 60%);
+    transform: translateX(-120%);
+    animation: shine 7s cubic-bezier(0.4, 0, 0.2, 1) 1.2s infinite;
+    pointer-events: none;
+  }
+  /* Skeletons shimmer instead of blinking. */
+  .shimmer {
+    background-image: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.55) 50%, transparent 80%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
   }
 }
 @keyframes bubble {
@@ -115,5 +144,35 @@ input[type='date'] {
   }
   50% {
     transform: translateY(-8px);
+  }
+}
+@keyframes rise {
+  0% {
+    transform: translateY(20px) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-260px) scale(1.1);
+    opacity: 0;
+  }
+}
+@keyframes shine {
+  0% {
+    transform: translateX(-120%);
+  }
+  22%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
   }
 }

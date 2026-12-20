@@ -7,6 +7,7 @@ import '@fontsource-variable/bricolage-grotesque'
 import '@fontsource-variable/figtree'
 import './styles.css'
 import { ApiError } from './lib/api'
+import { CelebrateProvider } from './components/celebrate'
 import { ToastProvider } from './components/toast'
 import { router } from './router'
 
@@ -26,7 +27,9 @@ createRoot(document.getElementById('root')!).render(
     <QueryClientProvider client={queryClient}>
       <MotionConfig reducedMotion="user">
         <ToastProvider>
-          <RouterProvider router={router} context={{ queryClient }} />
+          <CelebrateProvider>
+            <RouterProvider router={router} context={{ queryClient }} />
+          </CelebrateProvider>
         </ToastProvider>
       </MotionConfig>
     </QueryClientProvider>

@@ -8,6 +8,7 @@ import { formatPhone } from '@shared/phone'
 import type { Job, JobStatus, PayMethod } from '@shared/types'
 import { Avatar, Plate, StatusChip, VehicleIcon } from '@/components/brand'
 import { ease } from '@/components/motion'
+import { useCelebrate } from '@/components/celebrate'
 import { useToast } from '@/components/toast'
 import { Button, cx, ErrorBox, Field, Sheet, Skeleton, TextInput } from '@/components/ui'
 import { api, errorMessage } from '@/lib/api'
@@ -261,13 +262,13 @@ export function JobDetail({ job, onGone }: { job: Job; onGone?: () => void }) {
 
 export function CollectSheet({ job, open, onClose }: { job: Job; open: boolean; onClose: () => void }) {
   const action = useJobAction(job.id)
-  const toast = useToast()
+  const celebrate = useCelebrate()
   const collect = (method: PayMethod) =>
     action.mutate(
       { kind: 'collect', method },
       {
         onSuccess: () => {
-          toast(`${displayPlate(job.plate)}: cobrado ${formatMoney(job.total)} en ${methodLabel[method].toLowerCase()}`)
+          celebrate({ title: `Cobrado ${formatMoney(job.total)}`, subtitle: `${displayPlate(job.plate)} · ${methodLabel[method]}`, tone: 'money' })
           onClose()
         },
       },

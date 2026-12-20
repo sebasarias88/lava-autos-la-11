@@ -9,10 +9,10 @@ import { cx } from './ui'
 /** Brand mark: a drop of water in a deep-blue tile. */
 export function Logo({ className }: { className?: string }) {
   return (
-    <span className={cx('grid size-10 shrink-0 place-items-center rounded-xl bg-deep', className)} aria-hidden>
-      <svg viewBox="0 0 24 24" className="size-[55%]" fill="none" stroke="var(--color-aqua)" strokeWidth="2.2" strokeLinejoin="round">
-        <path d="M12 3c3.5 4.2 6 7.4 6 10.5a6 6 0 0 1-12 0C6 10.4 8.5 7.2 12 3z" />
-        <path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2" strokeLinecap="round" />
+    <span className={cx('grid size-10 shrink-0 place-items-center rounded-xl bg-hero shadow-[0_6px_14px_-6px_rgba(37,99,235,0.7)]', className)} aria-hidden>
+      <svg viewBox="0 0 24 24" className="size-[55%]">
+        <path d="M12 3c3.5 4.2 6 7.4 6 10.5a6 6 0 0 1-12 0C6 10.4 8.5 7.2 12 3z" fill="#fff" />
+        <path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2" fill="none" stroke="var(--color-deep)" strokeWidth="1.6" strokeLinecap="round" />
       </svg>
     </span>
   )
@@ -52,7 +52,7 @@ export function Plate({ plate, className }: { plate: string; className?: string 
 
 export function Avatar({ name, color, className }: { name: string; color?: string; className?: string }) {
   return (
-    <span className={cx('grid size-10 shrink-0 place-items-center rounded-full text-sm font-bold text-white', className)} style={{ background: color ?? '#0A4D7A' }} aria-hidden>
+    <span className={cx('grid size-10 shrink-0 place-items-center rounded-full text-sm font-bold text-white', className)} style={{ background: color ?? '#1D4ED8' }} aria-hidden>
       {name.trim().charAt(0).toUpperCase()}
     </span>
   )
@@ -83,16 +83,19 @@ export function AnimatedMoney({ value, className }: { value: number; className?:
   )
 }
 
-/** Deep-blue hero card with drifting bubbles. */
+/** Hero card: blue with a cyan shine, bubbles rising and a light sweep now and then (all off with "reduce motion"). */
 export function HeroCard({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <section className={cx('relative isolate overflow-hidden rounded-[1.6rem] bg-hero p-5 text-on-hero shadow-hero', className)}>
-      <svg aria-hidden className="pointer-events-none absolute -top-10 -right-10 -z-10 size-48 opacity-25" viewBox="0 0 140 140" fill="none" stroke="var(--color-aqua)" strokeWidth="1.6">
+    <section className={cx('hero-card relative isolate overflow-hidden rounded-[1.6rem] bg-hero p-5 text-on-hero shadow-hero', className)}>
+      <svg aria-hidden className="pointer-events-none absolute -top-10 -right-10 -z-10 size-48 opacity-30" viewBox="0 0 140 140" fill="none" stroke="#fff" strokeWidth="1.4">
         <circle className="bubble" cx="70" cy="70" r="44" />
         <circle className="bubble [animation-delay:-3s]" cx="114" cy="118" r="14" />
-        <circle className="bubble [animation-delay:-6s]" cx="22" cy="112" r="7" />
-        <circle className="bubble [animation-delay:-1.5s]" cx="30" cy="30" r="4" />
       </svg>
+      <span aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        {[12, 28, 46, 63, 80, 92].map((left, i) => (
+          <span key={left} className="rise absolute bottom-0 rounded-full border border-white/40 bg-white/10" style={{ left: `${left}%`, width: 6 + (i % 3) * 5, height: 6 + (i % 3) * 5, animationDelay: `${i * 1.3}s`, animationDuration: `${6 + (i % 3) * 2}s` }} />
+        ))}
+      </span>
       {children}
     </section>
   )

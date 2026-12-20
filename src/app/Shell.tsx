@@ -182,15 +182,17 @@ function SignedIn() {
               <NavItem key={n.to} to={n.to} label={n.label} Icon={n.icon} active={isActive(n.to, 'exact' in n)} />
             ))}
             <li className="flex justify-center">
-              <button
+              <motion.button
                 type="button"
                 onClick={newJob}
                 aria-label="Nuevo servicio"
                 disabled={!bootstrap.data}
-                className="-mt-6 grid size-15 place-items-center rounded-[1.3rem] bg-deep text-white shadow-[0_12px_24px_-10px_rgba(10,77,122,0.7)] ring-4 ring-foam transition active:scale-95 disabled:opacity-60"
+                whileTap={{ scale: 0.9, rotate: 90 }}
+                transition={{ type: 'spring', stiffness: 500, damping: 22 }}
+                className="-mt-6 grid size-15 place-items-center rounded-[1.3rem] bg-hero text-white shadow-[0_12px_24px_-10px_rgba(37,99,235,0.8)] ring-4 ring-foam disabled:opacity-60"
               >
                 {bootstrap.data ? <Plus className="size-7" strokeWidth={2.4} /> : <Spinner className="size-5" />}
-              </button>
+              </motion.button>
             </li>
             {nav.slice(2).map(n => (
               <NavItem key={n.to} to={n.to} label={n.label} Icon={n.icon} active={isActive(n.to, 'exact' in n)} />

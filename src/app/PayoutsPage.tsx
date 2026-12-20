@@ -6,6 +6,7 @@ import { dayToIso, formatDayMonth, formatMoney, formatShortDate, methodLabel, pa
 import type { Advance, PayMethod, Payout, WorkerBalance } from '@shared/types'
 import { AnimatedMoney, Avatar, DotList, PageHeader } from '@/components/brand'
 import { listItem, Page, Stagger, StaggerItem } from '@/components/motion'
+import { useCelebrate } from '@/components/celebrate'
 import { useToast } from '@/components/toast'
 import { Button, cx, EmptyState, ErrorBox, Field, MoneyInput, Picker, Segmented, Sheet, Skeleton, SkeletonList, TextInput } from '@/components/ui'
 import { api, errorMessage } from '@/lib/api'
@@ -192,11 +193,12 @@ export function PayWorkerSheet({ userId, onClose }: { userId: string; onClose: (
   const [note, setNote] = useState('')
   const qc = useQueryClient()
   const toast = useToast()
+  const celebrate = useCelebrate()
   const pay = useMutation({
     mutationFn: () => api<Payout>('app/payouts', { body: { userId, method, note } }),
     onSuccess: async p => {
       await Promise.all(['balances', 'payouts', 'advances', 'dashboard', 'me', 'jobs'].map(k => qc.invalidateQueries({ queryKey: [k] })))
-      toast(`Pago de ${formatMoney(p.amount)} a ${p.userName} registrado ✅`)
+      celebrate({ title: `Le pagaste a ${p.userName}`, subtitle: formatMoney(p.amount), tone: 'money' })
       onClose()
     },
     onError: e => toast(errorMessage(e), 'error'),

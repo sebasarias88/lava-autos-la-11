@@ -13,7 +13,7 @@ export function Spinner({ className }: { className?: string }) {
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'whatsapp' | 'soft' | 'money'
 const variants: Record<Variant, string> = {
-  primary: 'bg-deep text-white hover:bg-deep-dark active:bg-deep-dark',
+  primary: 'bg-deep text-white shadow-[0_8px_18px_-10px_rgba(29,78,216,0.8)] hover:bg-deep-dark active:bg-deep-dark',
   secondary: 'bg-surface text-ink ring-1 ring-line hover:bg-soft/60',
   soft: 'bg-soft text-deep hover:bg-line/70',
   ghost: 'text-ink hover:bg-soft/70',
@@ -324,7 +324,7 @@ export function Picker<T extends string>({
 // ---------------------------------------------------------------- loading & empty
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div aria-hidden className={cx('rounded-2xl bg-line/70 motion-safe:animate-pulse', className)} />
+  return <div aria-hidden className={cx('shimmer rounded-2xl bg-line/70', className)} />
 }
 
 export function SkeletonList({ rows = 4, className }: { rows?: number; className?: string }) {
