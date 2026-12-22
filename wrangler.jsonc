@@ -18,17 +18,17 @@
 		{
 			"binding": "DB",
 			"database_name": "lava-autos-la-11",
-			"database_id": "00000000-0000-0000-0000-000000000000",
+			"database_id": "914ee99f-aa10-4df7-bdd0-64b8c7a45c64",
 			"migrations_dir": "migrations"
 		}
 	],
 	// Vehicle photos (arrival / departure). Workers KV: free and no card needed.
 	// Replace the id with the one from `pnpm wrangler kv namespace create MEDIA_KV`.
-	"kv_namespaces": [{ "binding": "MEDIA_KV", "id": "00000000000000000000000000000000" }],
+	"kv_namespaces": [{ "binding": "MEDIA_KV", "id": "790f98d242da464696c10e2670efe317" }],
 	// Optional, only if the account adds a payment method and enables R2:
 	// "r2_buckets": [{ "binding": "MEDIA_R2", "bucket_name": "lava-autos-la-11-media" }],
 	// Crons (Colombia = UTC-5): 7 a. m. low stock + who gets paid today, 7 p. m. day summary, 3 a. m. photo cleanup.
 	"triggers": { "crons": ["0 12 * * *", "0 0 * * *", "0 8 * * *"] },
 	// Web Push public key (written by `pnpm setup:push`; the private key is a secret).
-	"vars": { "VAPID_PUBLIC_KEY": "" }
+	"vars": { "VAPID_PUBLIC_KEY": "BKkOfs5cImOGV18XHPnFI0LYBawJbER5cJc2LCi9Wc21T4wp_CgRdFc7uYUZ_7HS0YaJCNlall0S0MyUFckcsc0" }
 }
